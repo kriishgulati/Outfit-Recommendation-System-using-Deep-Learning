@@ -1,0 +1,34 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Clothsify ML</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<h1>Outfit Recommendation (ML)</h1>
+<input id="uid" placeholder="User ID (1-3)">
+<button onclick="rec()">Recommend</button>
+<ul id="res"></ul>
+
+<script>
+function rec(){
+fetch('/recommend',{
+method:'POST',
+headers:{'Content-Type':'application/json'},
+body: JSON.stringify({user_id: document.getElementById('uid').value})
+})
+.then(r=>r.json())
+.then(d=>{
+let ul=document.getElementById('res');
+ul.innerHTML="";
+d.result.forEach(x=>{
+let li=document.createElement("li");
+li.innerText=x;
+ul.appendChild(li);
+});
+});
+}
+</script>
+</body>
+</html>
